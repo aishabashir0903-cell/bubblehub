@@ -1,0 +1,1020 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>BubbleHub — L'espace des jeunes avec qui on avance</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Playfair+Display:wght@700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --primary: #2B6CB0;
+      --primary-dark: #1E4E8C;
+      --primary-light: #EBF8FF;
+      --accent: #DD6B20;
+      --accent-hover: #C05621;
+      --accent-light: #FFFAF0;
+      --bg: #F7FAFC;
+      --surface: #FFFFFF;
+      --text: #2D3748;
+      --text-muted: #718096;
+      --border: #E2E8F0;
+      --success: #2F855A;
+      --success-light: #F0FFF4;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: #EDF2F7;
+      color: var(--text);
+      display: flex;
+      justify-content: center;
+      min-height: 100vh;
+    }
+
+    .app-shell {
+      width: 100%;
+      max-width: 480px;
+      background-color: var(--bg);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      position: relative;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+      padding-bottom: 76px;
+    }
+
+    /* Header */
+    .topbar {
+      background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%);
+      color: white;
+      padding: 18px 20px 22px;
+      border-bottom-left-radius: 24px;
+      border-bottom-right-radius: 24px;
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      box-shadow: 0 4px 12px rgba(43, 108, 176, 0.2);
+    }
+
+    .topbar-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 10px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .brand-logo {
+      width: 36px;
+      height: 36px;
+      background: var(--accent);
+      border-radius: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 800;
+      font-size: 18px;
+      color: white;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.15);
+    }
+
+    .brand-title {
+      font-weight: 800;
+      font-size: 19px;
+      letter-spacing: -0.3px;
+    }
+
+    .brand-sub {
+      font-size: 11px;
+      opacity: 0.85;
+    }
+
+    .jury-btn {
+      background: rgba(255, 255, 255, 0.18);
+      border: 1px solid rgba(255, 255, 255, 0.35);
+      color: white;
+      padding: 6px 11px;
+      border-radius: 20px;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background 0.2s;
+    }
+    .jury-btn:hover { background: rgba(255, 255, 255, 0.28); }
+
+    .hero-msg {
+      font-size: 13.5px;
+      line-height: 1.45;
+      color: rgba(255, 255, 255, 0.95);
+    }
+
+    /* Main Content */
+    .content {
+      padding: 18px 16px;
+      flex: 1;
+    }
+
+    .view { display: none; animation: fadeIn 0.2s ease; }
+    .view.active { display: block; }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(4px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .section-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 14px;
+    }
+
+    .section-title {
+      font-size: 18px;
+      font-weight: 800;
+      color: var(--text);
+    }
+
+    .back-link {
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--primary);
+      background: none;
+      border: none;
+      cursor: pointer;
+    }
+
+    /* Quick Wi-Fi Pill */
+    .wifi-banner {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-left: 4px solid var(--accent);
+      border-radius: 14px;
+      padding: 12px 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 16px;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.03);
+    }
+
+    .wifi-info { font-size: 12.5px; }
+    .wifi-info strong { color: var(--primary); display: block; font-size: 13.5px; }
+
+    .copy-btn {
+      background: var(--accent-light);
+      color: var(--accent);
+      border: 1px solid #FBD38D;
+      padding: 6px 12px;
+      border-radius: 10px;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    /* Progress Card */
+    .progress-card {
+      background: var(--surface);
+      border-radius: 16px;
+      padding: 14px 16px;
+      margin-bottom: 16px;
+      border: 1px solid var(--border);
+    }
+    .progress-top {
+      display: flex;
+      justify-content: space-between;
+      font-size: 13px;
+      font-weight: 700;
+      margin-bottom: 8px;
+    }
+    .progress-bar-bg {
+      height: 8px;
+      background: #E2E8F0;
+      border-radius: 99px;
+      overflow: hidden;
+    }
+    .progress-bar-fill {
+      height: 100%;
+      background: var(--accent);
+      width: 25%;
+      transition: width 0.3s ease;
+    }
+
+    /* Navigation Tiles */
+    .tiles-grid {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .tile {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 15px 16px;
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      cursor: pointer;
+      transition: transform 0.15s, box-shadow 0.15s;
+      text-align: left;
+      width: 100%;
+    }
+    .tile:active { transform: scale(0.98); }
+    .tile:hover { box-shadow: 0 4px 12px rgba(43, 108, 176, 0.08); border-color: #BEE3F8; }
+
+    .tile-icon {
+      width: 46px;
+      height: 46px;
+      border-radius: 13px;
+      background: var(--primary-light);
+      color: var(--primary);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 22px;
+      flex-shrink: 0;
+    }
+    .tile.accent .tile-icon { background: var(--accent-light); color: var(--accent); }
+
+    .tile-body { flex: 1; }
+    .tile-title { font-weight: 700; font-size: 15px; color: var(--text); margin-bottom: 3px; }
+    .tile-desc { font-size: 12.5px; color: var(--text-muted); line-height: 1.35; }
+    .tile-arrow { color: #A0AEC0; font-weight: 700; font-size: 16px; }
+
+    /* Cards & Lists */
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 16px;
+      margin-bottom: 12px;
+    }
+
+    .week-badge {
+      display: inline-block;
+      background: var(--primary-light);
+      color: var(--primary);
+      font-size: 11px;
+      font-weight: 700;
+      padding: 3px 9px;
+      border-radius: 8px;
+      margin-bottom: 6px;
+      text-transform: uppercase;
+    }
+
+    .checklist-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      padding: 9px 0;
+      border-bottom: 1px solid #F1F5F9;
+      cursor: pointer;
+      font-size: 13.5px;
+      line-height: 1.4;
+    }
+    .checklist-item:last-child { border-bottom: none; }
+    .checklist-item input {
+      width: 18px;
+      height: 18px;
+      margin-top: 2px;
+      accent-color: var(--accent);
+      cursor: pointer;
+    }
+    .checklist-item.done span {
+      text-decoration: line-through;
+      color: var(--text-muted);
+    }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      width: 100%;
+      padding: 12px 16px;
+      border-radius: 12px;
+      font-weight: 700;
+      font-size: 14px;
+      border: none;
+      cursor: pointer;
+      transition: opacity 0.2s;
+    }
+    .btn:active { opacity: 0.85; }
+    .btn-accent { background: var(--accent); color: white; }
+    .btn-primary { background: var(--primary); color: white; }
+    .btn-whatsapp { background: #25D366; color: white; }
+    .btn-outline { background: white; color: var(--primary); border: 1.5px solid var(--primary); }
+
+    /* Filters & Directory */
+    .filter-bar {
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      padding-bottom: 10px;
+      margin-bottom: 12px;
+      scrollbar-width: none;
+    }
+    .filter-bar::-webkit-scrollbar { display: none; }
+
+    .chip {
+      padding: 6px 13px;
+      border-radius: 20px;
+      font-size: 12.5px;
+      font-weight: 600;
+      background: white;
+      border: 1px solid var(--border);
+      color: var(--text);
+      white-space: nowrap;
+      cursor: pointer;
+    }
+    .chip.active {
+      background: var(--primary);
+      color: white;
+      border-color: var(--primary);
+    }
+
+    .member-header {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 10px;
+    }
+    .avatar {
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      background: var(--primary);
+      color: white;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 800;
+      font-size: 16px;
+    }
+    .tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 10px;
+    }
+    .tag {
+      background: var(--primary-light);
+      color: var(--primary);
+      font-size: 11.5px;
+      font-weight: 600;
+      padding: 3px 9px;
+      border-radius: 8px;
+    }
+    .need-box {
+      background: #F8FAFC;
+      border-radius: 10px;
+      padding: 9px 11px;
+      font-size: 12.5px;
+      margin-bottom: 12px;
+      color: var(--text);
+    }
+
+    /* Form inputs */
+    .form-group { margin-bottom: 12px; }
+    .form-group label { display: block; font-size: 12.5px; font-weight: 700; margin-bottom: 5px; }
+    .form-control {
+      width: 100%;
+      padding: 10px 12px;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      font-family: inherit;
+      font-size: 13.5px;
+    }
+
+    /* FAQ Accordion */
+    details.faq-item {
+      background: white;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px 14px;
+      margin-bottom: 8px;
+    }
+    details.faq-item summary {
+      font-weight: 700;
+      font-size: 13.5px;
+      cursor: pointer;
+      list-style: none;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    details.faq-item p {
+      margin-top: 8px;
+      font-size: 13px;
+      color: var(--text-muted);
+      line-height: 1.45;
+    }
+
+    /* Bottom Navigation */
+    .bottom-nav {
+      position: fixed;
+      bottom: 0;
+      width: 100%;
+      max-width: 480px;
+      background: white;
+      border-top: 1px solid var(--border);
+      display: flex;
+      justify-content: space-around;
+      padding: 8px 4px 10px;
+      z-index: 30;
+    }
+    .nav-item {
+      background: none;
+      border: none;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 3px;
+      font-size: 10.5px;
+      font-weight: 600;
+      color: var(--text-muted);
+      cursor: pointer;
+      flex: 1;
+    }
+    .nav-item.active { color: var(--primary); }
+    .nav-item span.icon { font-size: 19px; }
+
+    /* Modal */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.6);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 50;
+    }
+    .modal-backdrop.open { display: flex; }
+    .modal-box {
+      background: white;
+      border-radius: 20px;
+      max-width: 420px;
+      width: 100%;
+      padding: 20px;
+      max-height: 88vh;
+      overflow-y: auto;
+      animation: fadeIn 0.2s ease;
+    }
+
+    .toast {
+      position: fixed;
+      bottom: 84px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: #1A202C;
+      color: white;
+      padding: 10px 16px;
+      border-radius: 99px;
+      font-size: 12.5px;
+      font-weight: 600;
+      z-index: 60;
+      display: none;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+    }
+  </style>
+</head>
+<body>
+  <div class="app-shell">
+    <!-- TOP BAR -->
+    <header class="topbar">
+      <div class="topbar-row">
+        <div class="brand" onclick="navigate('home')" style="cursor:pointer;">
+          <div class="brand-logo">B</div>
+          <div>
+            <div class="brand-title">BubbleHub</div>
+            <div class="brand-sub">BubbleTech Bruxelles • 16-30 ans</div>
+          </div>
+        </div>
+        <button class="jury-btn" onclick="openModal('juryModal')">🎓 Mode Jury</button>
+      </div>
+      <p class="hero-msg">Salut ! Bienvenue dans l'espace des <strong>jeunes avec qui on avance</strong>. Tout ce qu'il te faut en 3 clics chrono.</p>
+    </header>
+
+    <!-- MAIN CONTENT -->
+    <main class="content">
+
+      <!-- VIEW 1: HOME -->
+      <section id="view-home" class="view active">
+        <div class="wifi-banner">
+          <div class="wifi-info">
+            <strong>📶 Wi-Fi : BubbleTech_Cowork</strong>
+            <span>Code : <code id="wifi-code">BXL-2026-CREATE</code> • 9h–18h</span>
+          </div>
+          <button class="copy-btn" onclick="copyWifi()">Copier</button>
+        </div>
+
+        <div class="progress-card" onclick="navigate('onboarding')" style="cursor:pointer;">
+          <div class="progress-top">
+            <span>🧭 Ton parcours 30 premiers jours</span>
+            <span id="progress-label" style="color:var(--accent);">0%</span>
+          </div>
+          <div class="progress-bar-bg">
+            <div class="progress-bar-fill" id="progress-fill"></div>
+          </div>
+        </div>
+
+        <div class="tiles-grid">
+          <button class="tile accent" onclick="navigate('onboarding')">
+            <div class="tile-icon">🧭</div>
+            <div class="tile-body">
+              <div class="tile-title">Tes 30 premiers jours</div>
+              <div class="tile-desc">Ta check-list interactive pas-à-pas pour bien démarrer sans stress.</div>
+            </div>
+            <div class="tile-arrow">›</div>
+          </button>
+
+          <button class="tile" onclick="navigate('spaces')">
+            <div class="tile-icon">⚡</div>
+            <div class="tile-body">
+              <div class="tile-title">FAQ Express & Espaces</div>
+              <div class="tile-desc">Infos pratiques, règlement en 5 points et réservation salle/studio.</div>
+            </div>
+            <div class="tile-arrow">›</div>
+          </button>
+
+          <button class="tile" onclick="navigate('directory')">
+            <div class="tile-icon">🤝</div>
+            <div class="tile-body">
+              <div class="tile-title">Qui sait faire quoi ?</div>
+              <div class="tile-desc">Trouve un coup de main parmi les talents de la communauté.</div>
+            </div>
+            <div class="tile-arrow">›</div>
+          </button>
+
+          <button class="tile" onclick="navigate('agenda')">
+            <div class="tile-icon">📅</div>
+            <div class="tile-body">
+              <div class="tile-title">Agenda & Rituels</div>
+              <div class="tile-desc">Ateliers du jeudi, petits-déj' et permanences d'experts.</div>
+            </div>
+            <div class="tile-arrow">›</div>
+          </button>
+
+          <button class="tile" onclick="navigate('toolbox')">
+            <div class="tile-icon">🧰</div>
+            <div class="tile-body">
+              <div class="tile-title">Boîte à Outils & Réseau</div>
+              <div class="tile-desc">Modèles Pitch Deck, BMC, rétroplanning et contacts YET.</div>
+            </div>
+            <div class="tile-arrow">›</div>
+          </button>
+        </div>
+      </section>
+
+      <!-- VIEW 2: ONBOARDING 30 JOURS -->
+      <section id="view-onboarding" class="view">
+        <div class="section-header">
+          <h2 class="section-title">🧭 Tes 30 premiers jours</h2>
+          <button class="back-link" onclick="navigate('home')">← Accueil</button>
+        </div>
+        <p style="font-size:13px; color:var(--text-muted); margin-bottom:14px;">Fini le PDF de 24 pages ! Coche tes étapes au fur et à mesure, ta progression est sauvegardée sur ton téléphone.</p>
+
+        <div id="checklist-container"></div>
+
+        <div class="card" style="background:var(--primary-light); border-color:#BEE3F8;">
+          <div style="font-weight:700; font-size:14px; color:var(--primary); margin-bottom:6px;">💬 Un blocage ou une question ?</div>
+          <p style="font-size:12.5px; margin-bottom:12px;">Assia est dispo pour ton café-cadrage de bienvenue ou pour t'orienter.</p>
+          <button class="btn btn-whatsapp" onclick="openWhatsApp('Assia (Coordinatrice)', 'un coup de pouce pour mon démarrage chez BubbleTech')">Écrire à Assia sur WhatsApp</button>
+        </div>
+      </section>
+
+      <!-- VIEW 3: FAQ EXPRESS & ESPACES -->
+      <section id="view-spaces" class="view">
+        <div class="section-header">
+          <h2 class="section-title">⚡ FAQ & Réservation</h2>
+          <button class="back-link" onclick="navigate('home')">← Accueil</button>
+        </div>
+
+        <div class="card">
+          <div style="font-weight:800; font-size:15px; margin-bottom:10px;">📍 Réserver un espace en 20 sec</div>
+          <div class="form-group">
+            <label>Choisis l'espace</label>
+            <select id="space-select" class="form-control">
+              <option value="Salle de réunion collaborative (8 pers.)">Salle de réunion collaborative (8 pers.)</option>
+              <option value="Studio création / tournage (lumière & micro)">Studio création / tournage (lumière & micro)</option>
+              <option value="Bulle appel calme (1 pers.)">Bulle appel calme (1 pers.)</option>
+            </select>
+          </div>
+          <div style="display:flex; gap:8px;">
+            <div class="form-group" style="flex:1;">
+              <label>Date</label>
+              <input type="date" id="space-date" class="form-control" value="2026-12-15">
+            </div>
+            <div class="form-group" style="flex:1;">
+              <label>Créneau</label>
+              <select id="space-slot" class="form-control">
+                <option>10h00 - 11h30</option>
+                <option>14h00 - 15h30</option>
+                <option>16h00 - 17h30</option>
+              </select>
+            </div>
+          </div>
+          <button class="btn btn-accent" onclick="bookSpace()">Confirmer la réservation</button>
+          <div id="booking-confirm" style="display:none; margin-top:10px; padding:10px; background:var(--success-light); color:var(--success); border-radius:10px; font-size:12.5px; font-weight:600;"></div>
+        </div>
+
+        <h3 style="font-size:15px; font-weight:800; margin:16px 0 10px;">Questions fréquentes</h3>
+        <details class="faq-item" open>
+          <summary>📶 Comment me connecter au Wi-Fi et à l'imprimante ? <span>+</span></summary>
+          <p>Réseau <strong>BubbleTech_Cowork</strong> (Code : <code>BXL-2026-CREATE</code>). L'imprimante est dans l'espace commun (PIN : 4580, limite 30 pages/mois par projet).</p>
+        </details>
+        <details class="faq-item">
+          <summary>🕒 Quels sont les horaires d'accès aux locaux ? <span>+</span></summary>
+          <p>L'espace est ouvert du lundi au vendredi de <strong>9h00 à 18h00</strong>. Pour les événements du soir, l'accès reste ouvert jusqu'à 21h00.</p>
+        </details>
+        <details class="faq-item">
+          <summary>📜 Les 5 règles d'or du tiers-lieu <span>+</span></summary>
+          <p>1. Passe tes appels longs dans les bulles. 2. Laisse ton poste et ta tasse propres. 3. Pose tes questions au collectif avant de bloquer. 4. Signale tout souci matériel. 5. Porte ton badge brise-glace !</p>
+        </details>
+      </section>
+
+      <!-- VIEW 4: DIRECTORY -->
+      <section id="view-directory" class="view">
+        <div class="section-header">
+          <h2 class="section-title">🤝 Qui sait faire quoi ?</h2>
+          <button class="back-link" onclick="navigate('home')">← Accueil</button>
+        </div>
+
+        <div class="filter-bar" id="skill-filters">
+          <button class="chip active" onclick="filterMembers('Tous', this)">Tous</button>
+          <button class="chip" onclick="filterMembers('Vidéo / TikTok', this)">Vidéo / TikTok</button>
+          <button class="chip" onclick="filterMembers('Design / Canva', this)">Design / Canva</button>
+          <button class="chip" onclick="filterMembers('Tech / Web', this)">Tech / Web</button>
+          <button class="chip" onclick="filterMembers('Marketing / Réseaux', this)">Marketing</button>
+          <button class="chip" onclick="filterMembers('Pitch / Business', this)">Pitch / Business</button>
+        </div>
+
+        <button class="btn btn-outline" style="margin-bottom:14px;" onclick="openModal('addMemberModal')">+ Ajouter ma fiche en 60 secondes</button>
+
+        <div id="members-list"></div>
+      </section>
+
+      <!-- VIEW 5: AGENDA -->
+      <section id="view-agenda" class="view">
+        <div class="section-header">
+          <h2 class="section-title">📅 Agenda & Rituels</h2>
+          <button class="back-link" onclick="navigate('home')">← Accueil</button>
+        </div>
+        <div id="events-list"></div>
+      </section>
+
+      <!-- VIEW 6: TOOLBOX -->
+      <section id="view-toolbox" class="view">
+        <div class="section-header">
+          <h2 class="section-title">🧰 Boîte à Outils & Réseau</h2>
+          <button class="back-link" onclick="navigate('home')">← Accueil</button>
+        </div>
+
+        <div class="card">
+          <span class="week-badge">Modèle prêt à l'emploi</span>
+          <div style="font-weight:800; font-size:15px; margin-bottom:4px;">📊 Business Model Canvas simplifié</div>
+          <p style="font-size:12.5px; color:var(--text-muted); margin-bottom:10px;">Version visuelle pensée pour clarifier ta proposition de valeur et tes revenus en 30 minutes.</p>
+          <button class="btn btn-primary" onclick="showToast('Modèle BMC ouvert dans Notion !')">Dupliquer le modèle</button>
+        </div>
+
+        <div class="card">
+          <span class="week-badge">Concours & Investisseurs</span>
+          <div style="font-weight:800; font-size:15px; margin-bottom:4px;">🎤 Trame de Pitch Deck (10 slides)</div>
+          <p style="font-size:12.5px; color:var(--text-muted); margin-bottom:10px;">Structure testée pour convaincre un jury ou un partenaire bruxellois en 3 minutes chrono.</p>
+          <button class="btn btn-primary" onclick="showToast('Trame Pitch Deck copiée !')">Ouvrir la trame</button>
+        </div>
+
+        <div class="card">
+          <span class="week-badge">Organisation</span>
+          <div style="font-weight:800; font-size:15px; margin-bottom:4px;">🗓️ Rétroplanning lancement 90 jours</div>
+          <p style="font-size:12.5px; color:var(--text-muted); margin-bottom:10px;">Découpe ton lancement semaine par semaine pour garder le rythme entre deux bilans.</p>
+          <button class="btn btn-primary" onclick="showToast('Rétroplanning 90 jours prêt !')">Utiliser le template</button>
+        </div>
+
+        <div class="card" style="border-left:4px solid var(--primary);">
+          <div style="font-weight:800; font-size:15px; margin-bottom:6px;">🇧🇪 Écosystème bruxellois (YET & hub.brussels)</div>
+          <p style="font-size:12.5px; color:var(--text-muted); margin-bottom:10px;">Besoin d'infos sur le statut étudiant-entrepreneur, les bourses BEE-YET ou un guichet d'entreprise ?</p>
+          <button class="btn btn-outline" onclick="showToast('Redirection vers yet.hub.brussels')">Explorer yet.hub.brussels</button>
+        </div>
+      </section>
+
+    </main>
+
+    <!-- BOTTOM NAVIGATION -->
+    <nav class="bottom-nav">
+      <button class="nav-item active" data-nav="home" onclick="navigate('home')"><span class="icon">🏠</span>Accueil</button>
+      <button class="nav-item" data-nav="onboarding" onclick="navigate('onboarding')"><span class="icon">🧭</span>30 Jours</button>
+      <button class="nav-item" data-nav="directory" onclick="navigate('directory')"><span class="icon">🤝</span>Entraide</button>
+      <button class="nav-item" data-nav="spaces" onclick="navigate('spaces')"><span class="icon">⚡</span>Espaces</button>
+      <button class="nav-item" data-nav="agenda" onclick="navigate('agenda')"><span class="icon">📅</span>Agenda</button>
+    </nav>
+  </div>
+
+  <!-- MODAL: WHATSAPP SIMULATOR -->
+  <div class="modal-backdrop" id="waModal">
+    <div class="modal-box">
+      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:12px;">
+        <strong style="font-size:16px; color:#128C7E;">💬 Redirection WhatsApp (1-tap)</strong>
+        <button onclick="closeModal('waModal')" style="border:none; background:none; font-size:20px; cursor:pointer;">×</button>
+      </div>
+      <p style="font-size:12.5px; color:var(--text-muted); margin-bottom:10px;">Message pré-rempli généré automatiquement par le BubbleHub pour <strong id="wa-target"></strong> :</p>
+      <div id="wa-preview" style="background:#DCF8C6; padding:12px; border-radius:12px; font-size:13px; line-height:1.45; margin-bottom:14px; color:#111;"></div>
+      <button class="btn btn-whatsapp" onclick="closeModal('waModal'); showToast('Discussion WhatsApp ouverte !')">Envoyer maintenant</button>
+    </div>
+  </div>
+
+  <!-- MODAL: ADD MEMBER -->
+  <div class="modal-backdrop" id="addMemberModal">
+    <div class="modal-box">
+      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:12px;">
+        <strong style="font-size:16px;">✨ Ma fiche « Qui sait faire quoi ? »</strong>
+        <button onclick="closeModal('addMemberModal')" style="border:none; background:none; font-size:20px; cursor:pointer;">×</button>
+      </div>
+      <div class="form-group">
+        <label>Ton prénom & initiale</label>
+        <input type="text" id="new-name" class="form-control" placeholder="Ex: Aisha B.">
+      </div>
+      <div class="form-group">
+        <label>Nom de ton projet</label>
+        <input type="text" id="new-project" class="form-control" placeholder="Ex: BubbleHub">
+      </div>
+      <div class="form-group">
+        <label>Ton super-pouvoir principal</label>
+        <select id="new-skill" class="form-control">
+          <option value="Marketing / Réseaux">Marketing / Réseaux</option>
+          <option value="Vidéo / TikTok">Vidéo / TikTok</option>
+          <option value="Design / Canva">Design / Canva</option>
+          <option value="Tech / Web">Tech / Web</option>
+          <option value="Pitch / Business">Pitch / Business</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label>Ce que tu cherches en ce moment</label>
+        <input type="text" id="new-need" class="form-control" placeholder="Ex: Un retour sur ma landing page">
+      </div>
+      <button class="btn btn-accent" onclick="addMember()">Publier dans l'annuaire</button>
+    </div>
+  </div>
+
+  <!-- MODAL: JURY / QR CODE -->
+  <div class="modal-backdrop" id="juryModal">
+    <div class="modal-box">
+      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
+        <strong style="font-size:16px; color:var(--primary);">🎓 Fiche Synthèse Jury — TFE HEPL</strong>
+        <button onclick="closeModal('juryModal')" style="border:none; background:none; font-size:20px; cursor:pointer;">×</button>
+      </div>
+      <p style="font-size:12.5px; color:var(--text-muted); margin-bottom:12px;"><strong>BubbleHub & Welcome Kit</strong> — Dispositif phygital conçu par Aisha Bashir Abdi pour BubbleTech (Bruxelles).</p>
+      
+      <div style="background:var(--primary-light); padding:12px; border-radius:12px; margin-bottom:12px; font-size:12.5px;">
+        <div style="font-weight:800; color:var(--primary); margin-bottom:6px;">📊 Indicateurs clés validés (Pré-test UX)</div>
+        <ul style="padding-left:18px; line-height:1.5;">
+          <li><strong>Score SUS :</strong> 88,5 / 100 (Grade A — Excellent)</li>
+          <li><strong>Accès Wi-Fi / horaires :</strong> 7 sec (vs 3m40 dans l'ancien PDF)</li>
+          <li><strong>Trouver une compétence pair :</strong> 14 sec</li>
+          <li><strong>Gouvernance Assia :</strong> Mise à jour en &lt; 5 min chrono</li>
+          <li><strong>Coût unitaire Welcome Kit :</strong> 11,63 € HTVA</li>
+        </ul>
+      </div>
+
+      <div style="border:1px dashed var(--accent); border-radius:12px; padding:12px; text-align:center; margin-bottom:12px;">
+        <div style="font-size:11px; font-weight:700; color:var(--accent); text-transform:uppercase; margin-bottom:4px;">Simulation Welcome Card PVC</div>
+        <div style="font-family:monospace; font-size:12px; background:#F8FAFC; padding:8px; border-radius:8px;">[ QR CODE DYNAMIQUE ]<br>Scanne → Accès direct sans mot de passe</div>
+      </div>
+
+      <button class="btn btn-primary" onclick="closeModal('juryModal')">Retourner à la démo live</button>
+    </div>
+  </div>
+
+  <div class="toast" id="toast"></div>
+
+  <script>
+    const checklistData = [
+      {
+        week: "Semaine 1 • Prends tes marques",
+        items: [
+          { id: "c1", text: "Connecte-toi au Wi-Fi BubbleTech_Cowork" },
+          { id: "c2", text: "Ajoute le BubbleHub sur l'écran d'accueil de ton smartphone" },
+          { id: "c3", text: "Rejoins le canal d'info WhatsApp de BubbleTech" },
+          { id: "c4", text: "Complète ta fiche dans « Qui sait faire quoi ? » (60 sec)" }
+        ]
+      },
+      {
+        week: "Semaine 2 • Pose tes bases",
+        items: [
+          { id: "c5", text: "Planifie ton premier café-cadrage de 30 min avec Assia" },
+          { id: "c6", text: "Duplique ton Business Model Canvas dans la Boîte à Outils" }
+        ]
+      },
+      {
+        week: "Semaine 3 • Active le collectif",
+        items: [
+          { id: "c7", text: "Repère 2 incubés dont les compétences complètent ton projet" },
+          { id: "c8", text: "Participe au petit-déj' communautaire du mardi matin" }
+        ]
+      },
+      {
+        week: "Semaine 4 • Passe à l'action",
+        items: [
+          { id: "c9", text: "Inscris-toi à un atelier pratique du jeudi" },
+          { id: "c10", text: "Remplis ton 1er bilan mensuel dans ton Carnet de bord A5" }
+        ]
+      }
+    ];
+
+    let members = [
+      { name: "Yasmine K.", project: "EcoWear BXL", skills: ["Vidéo / TikTok", "Design / Canva"], need: "Un avis sur mon pitch deck avant le concours YET." },
+      { name: "Mehdi R.", project: "KioskApp", skills: ["Tech / Web", "Pitch / Business"], need: "Des conseils pour lancer mes premiers Reels Instagram." },
+      { name: "Sarah L.", project: "Studio Bloom", skills: ["Marketing / Réseaux", "Design / Canva"], need: "Un coup de main pour structurer mon statut étudiant-entrepreneur." },
+      { name: "Lucas D.", project: "GreenMove", skills: ["Pitch / Business", "Tech / Web"], need: "Un photographe ou vidéaste pour filmer mon prototype." }
+    ];
+
+    const events = [
+      { id: "e1", date: "Mardi 15 déc. • 09h30", title: "☕ Petit-déj' communautaire & météo des projets", place: "Espace détente BubbleTech", registered: false },
+      { id: "e2", date: "Jeudi 17 déc. • 14h00", title: "🛠️ Atelier : Pitcher son projet en 3 minutes chrono", place: "Salle collaborative", registered: false },
+      { id: "e3", date: "Mercredi 6 janv. • 10h00", title: "⚖️ Permanence juridique & comptable (créneaux 20 min)", place: "Bureau conseil / Visio", registered: false }
+    ];
+
+    let checkedState = JSON.parse(localStorage.getItem("bubblehub_checks") || '{"c1":true,"c2":true}');
+
+    function renderChecklist() {
+      const container = document.getElementById("checklist-container");
+      container.innerHTML = "";
+      let total = 0, done = 0;
+
+      checklistData.forEach(group => {
+        const card = document.createElement("div");
+        card.className = "card";
+        let html = `<span class="week-badge">${group.week}</span>`;
+        group.items.forEach(item => {
+          total++;
+          const isChecked = !!checkedState[item.id];
+          if (isChecked) done++;
+          html += `
+            <label class="checklist-item ${isChecked ? 'done' : ''}">
+              <input type="checkbox" ${isChecked ? 'checked' : ''} onchange="toggleCheck('${item.id}')">
+              <span>${item.text}</span>
+            </label>
+          `;
+        });
+        card.innerHTML = html;
+        container.appendChild(card);
+      });
+
+      const pct = Math.round((done / total) * 100);
+      document.getElementById("progress-label").textContent = pct + "%";
+      document.getElementById("progress-fill").style.width = pct + "%";
+    }
+
+    function toggleCheck(id) {
+      checkedState[id] = !checkedState[id];
+      localStorage.setItem("bubblehub_checks", JSON.stringify(checkedState));
+      renderChecklist();
+    }
+
+    function renderMembers(filter = "Tous") {
+      const list = document.getElementById("members-list");
+      list.innerHTML = "";
+      const filtered = filter === "Tous" ? members : members.filter(m => m.skills.includes(filter));
+
+      filtered.forEach(m => {
+        const initials = m.name.split(" ").map(n => n[0]).join("");
+        const card = document.createElement("div");
+        card.className = "card";
+        card.innerHTML = `
+          <div class="member-header">
+            <div class="avatar">${initials}</div>
+            <div>
+              <div style="font-weight:800; font-size:15px;">${m.name}</div>
+              <div style="font-size:12.5px; color:var(--primary); font-weight:600;">Projet : ${m.project}</div>
+            </div>
+          </div>
+          <div class="tags">${m.skills.map(s => `<span class="tag">${s}</span>`).join("")}</div>
+          <div class="need-box"><strong>Ce que je cherche :</strong> ${m.need}</div>
+          <button class="btn btn-whatsapp" onclick="openWhatsApp('${m.name}', '${m.skills[0]}')">Échanger sur WhatsApp</button>
+        `;
+        list.appendChild(card);
+      });
+    }
+
+    function filterMembers(skill, btn) {
+      document.querySelectorAll("#skill-filters .chip").forEach(c => c.classList.remove("active"));
+      btn.classList.add("active");
+      renderMembers(skill);
+    }
+
+    function addMember() {
+      const name = document.getElementById("new-name").value.trim();
+      const project = document.getElementById("new-project").value.trim();
+      const skill = document.getElementById("new-skill").value;
+      const need = document.getElementById("new-need").value.trim();
+      if (!name || !project) return showToast("Indique au moins ton prénom et ton projet !");
+      members.unshift({ name, project, skills: [skill], need: need || "Échanger avec la communauté !" });
+      closeModal("addMemberModal");
+      renderMembers("Tous");
+      showToast("Ta fiche est en ligne sur le BubbleHub !");
+    }
+
+    function renderEvents() {
+      const list = document.getElementById("events-list");
+      list.innerHTML = "";
+      events.forEach((ev, idx) => {
+        const card = document.createElement("div");
+        card.className = "card";
+        card.innerHTML = `
+          <span class="week-badge">${ev.date}</span>
+          <div style="font-weight:800; font-size:15px; margin-bottom:4px;">${ev.title}</div>
+          <div style="font-size:12.5px; color:var(--text-muted); margin-bottom:12px;">📍 ${ev.place}</div>
+          <div style="display:flex; gap:8px;">
+            <button class="btn ${ev.registered ? 'btn-outline' : 'btn-accent'}" style="flex:1;" onclick="toggleEvent(${idx})">
+              ${ev.registered ? '✓ Inscrit(e)' : 'S’inscrire en 1 clic'}
+            </button>
+            <button class="btn btn-outline" style="width:auto; padding:0 12px;" onclick="downloadICS('${ev.title}')" title="Ajouter au calendrier">📥 .ics</button>
+          </div>
+        `;
+        list.appendChild(card);
+      });
+    }
+
+    function toggleEvent(idx) {
+      events[idx].registered = !events[idx].registered;
+      renderEvents();
+      showToast(events[idx].registered ? "Inscription confirmée !" : "Inscription annulée");
+    }
+
+    function downloadICS(title) {
+      const ics = `BEGIN:VCALENDAR
+VERSION:2.0
+BEGIN:VEVENT
+SUMMARY:${title}
+LOCATION:BubbleTech Bruxelles
+DESCRIPTION:Événement communautaire BubbleHub
+END:VEVENT
+END:VCALENDAR`;
+      const blob = new Blob([ics], { type: "text/calendar" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = "evenement-bubbletech.ics";
+      a.click();
+      showToast("Fichier calendrier .ics téléchargé !");
+    }
+
+    function bookSpace() {
+      const space = document.getElementById("space-select").value;
+      const date = document.getElementById("space-date").value;
+      const slot = document.getElementById("space-slot").value;
+      const box = document.getElementById("booking-confirm");
+      box.style.display = "block";
+      box.textContent = `✅ Réservé : ${space} le ${date} (${slot}).`;
+      showToast("Créneau réservé sans email !");
+    }
+
+    function navigate(viewId) {
+      document.querySelectorAll(".view").forEach(v => v.classList.remove("active"));
+      document.getElementById("view-" + viewId).classList.add("active");
+      document.querySelectorAll(".nav-item").forEach(n => {
+        n.classList.toggle("active", n.dataset.nav === viewId);
+      });
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function copyWifi() {
+      navigator.clipboard?.writeText("BXL-2026-CREATE");
+      showToast("Code Wi-Fi copié : BXL-2026-CREATE");
+    }
+
+    function openWhatsApp(name, topic) {
+      document.getElementById("wa-target").textContent = name;
+      document.getElementById("wa-preview").textContent = `Salut ${name.split(" ")[0]} ! J'ai vu sur le BubbleHub que tu gérais bien en ${topic}, est-ce qu'on pourrait prendre 10 minutes pour échanger ?`;
+      openModal("waModal");
+    }
+
+    function openModal(id) { document.getElementById(id).classList.add("open"); }
+    function closeModal(id) { document.getElementById(id).classList.remove("open"); }
+
+    function showToast(msg) {
+      const t = document.getElementById("toast");
+      t.textContent = msg;
+      t.style.display = "block";
+      clearTimeout(window._toastTimer);
+      window._toastTimer = setTimeout(() => { t.style.display = "none"; }, 2600);
+    }
+
+    renderChecklist();
+    renderMembers();
+    renderEvents();
+  </script>
+</body>
+</html>
